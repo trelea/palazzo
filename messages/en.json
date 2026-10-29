@@ -128,6 +128,18 @@
       "newsletterPlaceholder": "enter your email",
       "newsletterButton": "Subscribe",
       "newsletterConsent": "By subscribing you accept the terms of our privacy policy and consent to receive information emails from Palazzo Aesthetics."
+    },
+    "reviews": {
+      "eyebrow": "Google reviews",
+      "title": "What our clients say",
+      "subtitle": "Real experiences shared by our clients on Google.",
+      "leaveReview": "Leave your review on Google",
+      "leaveReviewCta": "Leave a review",
+      "ctaNote": "Your feedback helps other clients find us.",
+      "empty": "No reviews yet. Be the first to share your experience!",
+      "ratingLabel": "out of 5",
+      "reviewsCount": "reviews",
+      "basedOn": "{count, plural, one {Based on # Google review} other {Based on # Google reviews}}"
     }
   },
   "HomeImgAlt": {
@@ -185,7 +197,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "language": "Language",
-    "brandTagline": "Aesthetics"
+    "brandTagline": "Aesthetics",
+    "leaveReview": "Leave a review"
   },
   "BookDialog": {
     "title": "Book an appointment",
@@ -219,7 +232,9 @@
     "sunday": "Sunday",
     "closed": "Closed",
     "followUs": "Follow us",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "googleProfile": "Google Business profile",
+    "leaveReview": "Leave a review on Google"
   },
   "AboutPage": {
     "title": "About us",

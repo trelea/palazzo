@@ -1,8 +1,8 @@
 import { useTranslations } from 'next-intl'
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Globe, Mail, MapPin, Phone, Star } from 'lucide-react'
 
 import { Link } from '@/i18n/navigation'
-import { NAV_LINKS, SERVICE_LINKS, CONTACT, LOGO_SRC, OPENING_HOURS_LABEL } from '@/lib/site'
+import { NAV_LINKS, SERVICE_LINKS, CONTACT, LOGO_SRC, OPENING_HOURS_LABEL, GOOGLE_REVIEW_LINK, GOOGLE_BUSINESS_PROFILE } from '@/lib/site'
 import { FacebookIcon, InstagramIcon } from '@/components/social-icons'
 
 const SOCIALS = [
@@ -52,9 +52,32 @@ export default function Footer() {
                   aria-label={label}
                   className="inline-flex size-9 items-center justify-center rounded-none border border-border/70 text-foreground/70 transition-colors hover:border-brand hover:bg-brand hover:text-brand-foreground"
                 >
-                  <Icon className="size-4" />
+                  <Icon className="size-5" />
                 </a>
               ))}
+              <a
+                href={GOOGLE_BUSINESS_PROFILE}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('googleProfile')}
+                className="inline-flex size-9 items-center justify-center rounded-none border border-border/70 text-foreground/70 transition-colors hover:border-brand hover:bg-brand hover:text-brand-foreground"
+              >
+                <svg className="size-5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.19 3.32v2.76h3.55c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.55-2.76c-.98.66-2.24 1.06-3.73 1.06-2.87 0-5.3-1.94-6.17-4.54H2.18v2.84A11 11 0 0 0 12 23z"/>
+                  <path fill="#FBBC05" d="M5.83 13.99A6.6 6.6 0 0 1 5.5 12c0-.69.12-1.37.33-2V7.16H2.18A11 11 0 0 0 1 12c0 1.78.43 3.46 1.18 4.94l3.65-2.95z"/>
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.07.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.16l3.65 2.84C6.7 7.31 9.13 5.38 12 5.38z"/>
+                </svg>
+              </a>
+              <a
+                href={GOOGLE_REVIEW_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('leaveReview')}
+                className="inline-flex size-9 items-center justify-center rounded-none border border-border/70 text-foreground/70 transition-colors hover:border-brand hover:bg-brand hover:text-brand-foreground"
+              >
+                <Star className="size-5 fill-yellow-400 text-yellow-400" />
+              </a>
             </div>
           </div>
 

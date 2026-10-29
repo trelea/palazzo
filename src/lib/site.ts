@@ -151,3 +151,9 @@ export const LOGO_SRC = '/palazzo-logo.svg'
 
 /** External booking link — all booking buttons across the site navigate here. */
 export const BOOKING_LINK = 'https://main.d32keiqm81x88z.amplifyapp.com/programare.html'
+
+/** Google review link — reused in navbar, footer and the reviews section. */
+export const GOOGLE_REVIEW_LINK = 'https://g.page/r/CfS_KHcdI2K2EBM/review'
+
+/** Google Business profile link — reused in footer and reviews section. */
+export const GOOGLE_BUSINESS_PROFILE = 'https://share.google/yFXsYbhFP6kAWXF11'

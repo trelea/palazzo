@@ -2,7 +2,7 @@
 
 import { useTransition } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Check, ChevronDown, Globe } from 'lucide-react'
+import { Check, Globe } from 'lucide-react'
 
 import { routing } from '@/i18n/routing'
 import { usePathname, useRouter } from '@/i18n/navigation'
@@ -60,7 +60,6 @@ export function LanguageSwitcher({ block = false, className }: Props) {
             <Globe className="size-4" />
             <span className="uppercase">{locale}</span>
           </span>
-          <ChevronDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-40">

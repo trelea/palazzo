@@ -5,6 +5,10 @@ import * as migration_20260702_165413_media_card_size from './20260702_165413_me
 import * as migration_20261008_124901 from './20261008_124901';
 import * as migration_20261011_212652 from './20261011_212652';
 import * as migration_20261011_212816 from './20261011_212816';
+import * as migration_20261029_144500_add_reviews from './20261029_144500_add_reviews';
+import * as migration_20261029_162739 from './20261029_162739';
+import * as migration_20261029_170000_reviews_json from './20261029_170000_reviews_json';
+import * as migration_20261029_193635_add_platform_url_to_reviews from './20261029_193635_add_platform_url_to_reviews';
 
 export const migrations = [
   {
@@ -40,6 +44,26 @@ export const migrations = [
   {
     up: migration_20261011_212816.up,
     down: migration_20261011_212816.down,
-    name: '20261011_212816'
+    name: '20261011_212816',
+  },
+  {
+    up: migration_20261029_144500_add_reviews.up,
+    down: migration_20261029_144500_add_reviews.down,
+    name: '20261029_144500_add_reviews',
+  },
+  {
+    up: migration_20261029_162739.up,
+    down: migration_20261029_162739.down,
+    name: '20261029_162739',
+  },
+  {
+    up: migration_20261029_170000_reviews_json.up,
+    down: migration_20261029_170000_reviews_json.down,
+    name: '20261029_170000_reviews_json',
+  },
+  {
+    up: migration_20261029_193635_add_platform_url_to_reviews.up,
+    down: migration_20261029_193635_add_platform_url_to_reviews.down,
+    name: '20261029_193635_add_platform_url_to_reviews'
   },
 ];

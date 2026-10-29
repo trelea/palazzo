@@ -1,7 +1,8 @@
 import { useTranslations } from 'next-intl'
 
 import { Link } from '@/i18n/navigation'
-import { NAV_ITEMS, LOGO_SRC, BOOKING_LINK } from '@/lib/site'
+import { NAV_ITEMS, LOGO_SRC, BOOKING_LINK, GOOGLE_REVIEW_LINK } from '@/lib/site'
+import { Star } from 'lucide-react'
 import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { StickyHeader } from '@/components/sticky-header'
 import { NavLink } from '@/components/nav-link'
@@ -64,6 +65,24 @@ export default function Navbar() {
         {/* Desktop actions */}
         <div className="hidden items-center gap-2 lg:flex">
           <LanguageSwitcher />
+          <ShimmerButton
+            asChild
+            background="var(--brand)"
+            shimmerColor="#ffffff"
+            borderRadius="10px"
+            shimmerDuration="3s"
+            className="size-10 p-0"
+          >
+            <a
+              href={GOOGLE_REVIEW_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('leaveReview')}
+              title={t('leaveReview')}
+            >
+              <Star className="size-4 fill-yellow-400 text-yellow-400" />
+            </a>
+          </ShimmerButton>
           <ShimmerButton
             asChild
             background="var(--brand)"

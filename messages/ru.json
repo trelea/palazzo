@@ -128,6 +128,18 @@
       "newsletterPlaceholder": "введите ваш email",
       "newsletterButton": "Подписаться",
       "newsletterConsent": "Подписываясь, вы принимаете условия нашей политики конфиденциальности и соглашаетесь получать информационные письма от Palazzo Aesthetics."
+    },
+    "reviews": {
+      "eyebrow": "Отзывы Google",
+      "title": "Что говорят наши клиенты",
+      "subtitle": "Реальные впечатления клиентов, опубликованные в Google.",
+      "leaveReview": "Оставьте и вы отзыв в Google",
+      "leaveReviewCta": "Оставить отзыв",
+      "ctaNote": "Ваш отзыв помогает другим клиентам найти нас.",
+      "empty": "Отзывов пока нет. Будьте первым, кто поделится впечатлениями!",
+      "ratingLabel": "из 5",
+      "reviewsCount": "отзывов",
+      "basedOn": "{count, plural, one {На основе # отзыва Google} few {На основе # отзывов Google} many {На основе # отзывов Google} other {На основе # отзыва Google}}"
     }
   },
   "HomeImgAlt": {
@@ -185,7 +197,8 @@
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню",
     "language": "Язык",
-    "brandTagline": "Aesthetics"
+    "brandTagline": "Aesthetics",
+    "leaveReview": "Оставить отзыв"
   },
   "BookDialog": {
     "title": "Записаться на приём",
@@ -219,7 +232,9 @@
     "sunday": "Воскресенье",
     "closed": "Выходной",
     "followUs": "Мы в соцсетях",
-    "rights": "Все права защищены."
+    "rights": "Все права защищены.",
+    "googleProfile": "Профиль Google Business",
+    "leaveReview": "Оставить отзыв в Google"
   },
   "AboutPage": {
     "title": "О нас",

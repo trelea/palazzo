@@ -128,6 +128,18 @@
       "newsletterPlaceholder": "introdu adresa ta de email",
       "newsletterButton": "Abonează-te",
       "newsletterConsent": "Prin abonare accepți termenii politicii noastre de confidențialitate și ești de acord să primești emailuri informative de la Palazzo Aesthetics."
+    },
+    "reviews": {
+      "eyebrow": "Recenzii Google",
+      "title": "Ce spun clienții noștri",
+      "subtitle": "Experiențe reale împărtășite de clienții noștri pe Google.",
+      "leaveReview": "Lasă și tu o recenzie pe Google",
+      "leaveReviewCta": "Lasă o recenzie",
+      "ctaNote": "Părerea ta îi ajută pe alți clienți să ne găsească.",
+      "empty": "Nu există încă recenzii. Fii primul care împărtășește experiența!",
+      "ratingLabel": "din 5",
+      "reviewsCount": "recenzii",
+      "basedOn": "{count, plural, one {Bazat pe # recenzie Google} few {Bazat pe # recenzii Google} other {Bazat pe # de recenzii Google}}"
     }
   },
   "HomeImgAlt": {
@@ -185,7 +197,8 @@
     "openMenu": "Deschide meniul",
     "closeMenu": "Închide meniul",
     "language": "Limbă",
-    "brandTagline": "Aesthetics"
+    "brandTagline": "Aesthetics",
+    "leaveReview": "Lasă o recenzie"
   },
   "BookDialog": {
     "title": "Programează o vizită",
@@ -219,7 +232,9 @@
     "sunday": "Duminică",
     "closed": "Închis",
     "followUs": "Urmărește-ne",
-    "rights": "Toate drepturile rezervate."
+    "rights": "Toate drepturile rezervate.",
+    "googleProfile": "Profil Google Business",
+    "leaveReview": "Lasă o recenzie pe Google"
   },
   "AboutPage": {
     "title": "Despre noi",

@@ -25,6 +25,7 @@ import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { AppointmentCta } from '@/components/appointment-cta'
 import { PartnersSection } from '@/components/partners-section'
+import { ReviewsSection } from '@/components/reviews-section'
 import { SectionTitle } from '@/components/section-title'
 import { FacebookIcon, InstagramIcon } from '@/components/social-icons'
 import { Reveal } from '@/components/reveal'
@@ -341,11 +342,7 @@ function Intro() {
             {/* Primary — the modern, evidence-led treatment room. */}
             <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-brand/15 shadow-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/intro2.jpeg"
-                alt={ta('room')}
-                className="size-full object-cover"
-              />
+              <img src="/intro2.jpeg" alt={ta('room')} className="size-full object-cover" />
               <BorderBeam size={120} duration={11} colorFrom="#51623D" colorTo="#9bb06f" />
             </div>
 
@@ -921,9 +918,11 @@ export default function Home() {
       <Services />
       <Stats />
       <Featured />
+      <ReviewsSection />
       <Story />
       <SocialCta />
       <PartnersSection />
+
       <AppointmentCta className="pt-16 lg:pt-24" />
     </>
   )

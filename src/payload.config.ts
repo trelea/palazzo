@@ -12,7 +12,7 @@ import { News } from './collections/News'
 import { ProductTypes } from './collections/ProductTypes'
 import { ProductTags } from './collections/ProductTags'
 import { Products } from './collections/Products'
-
+import { Reviews } from './collections/Reviews'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -34,8 +34,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, News, ProductTypes, ProductTags, Products],
-  editor: lexicalEditor(),
+  collections: [Users, Media, News, ProductTypes, ProductTags, Products, Reviews],  editor: lexicalEditor(),
   // Required for upload formatOptions/resizeOptions — without this they are
   // silently ignored.
   sharp,

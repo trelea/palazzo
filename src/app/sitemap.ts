@@ -38,10 +38,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     limit: 1000,
     select: { slug: true, updatedAt: true },
   })
+  const latestReview = await payload.find({
+    collection: 'reviews',
+    depth: 0,
+    limit: 1,
+    sort: '-updatedAt',
+    select: { updatedAt: true },
+  })
+  const reviewsLastModified = latestReview.docs[0]?.updatedAt
+    ? new Date(latestReview.docs[0].updatedAt)
+    : undefined
 
   return [
     ...STATIC_PATHS.flatMap((path) =>
-      entriesFor(path, undefined, {
+      entriesFor(path, path === '/' ? reviewsLastModified : undefined, {
         changeFrequency: 'weekly',
         priority: path === '/' ? 1 : 0.8,
       }),

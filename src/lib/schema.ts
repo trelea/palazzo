@@ -8,8 +8,8 @@ import { lexicalExcerpt } from '@/lib/lexical'
 import { newsDesc, newsTitle, type AppLocale } from '@/lib/news'
 import { productLongDesc, productName, productShortDesc, productTypeLabel } from '@/lib/products'
 import { OG_IMAGE, SITE_NAME, SITE_URL, localePath } from '@/lib/seo'
-import { AGENCY, CONTACT, LOGO_SRC, OPENING_HOURS } from '@/lib/site'
-import type { News, Product } from '@/payload-types'
+import { AGENCY, CONTACT, LOGO_SRC, OPENING_HOURS, GOOGLE_REVIEW_LINK, GOOGLE_BUSINESS_PROFILE } from '@/lib/site'
+import type { News, Product, Review } from '@/payload-types'
 
 export const BUSINESS_ID = `${SITE_URL}/#business`
 
@@ -35,7 +35,11 @@ function isRealSocialUrl(url: string): boolean {
  * lands there.
  */
 export function localBusinessJsonLd(locale: string, description: string) {
-  const sameAs = Object.values(CONTACT.social).filter(isRealSocialUrl)
+  const sameAs = [
+    ...Object.values(CONTACT.social).filter(isRealSocialUrl),
+    GOOGLE_BUSINESS_PROFILE,
+    GOOGLE_REVIEW_LINK,
+  ]
   return {
     '@context': 'https://schema.org',
     '@type': 'HealthAndBeautyBusiness',
@@ -292,5 +296,57 @@ export function websiteJsonLd(locale: string) {
         sameAs: [AGENCY.person.linkedin],
       },
     },
+  }
+}
+
+/**
+ * AggregateRating + individual Review blocks for the homepage reviews section.
+ * `items` are pre-extracted (name, rating 0-5, localized text, datePublished).
+ * Emits a `HealthAndBeautyBusiness` block reusing `BUSINESS_ID` so a JSON-LD
+ * processor merges it with the site-wide business block instead of duplicating.
+ */
+export function reviewsJsonLd(
+  locale: string,
+  items: { name: string; rating: number; text: string; datePublished?: string }[],
+  summary: { total: number; average: number },
+) {
+  const url = `${SITE_URL}${localePath(locale, '/')}`
+  const reviewNodes = items
+    .filter((item) => item.text.trim().length > 0)
+    .map((item) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: item.name },
+      ...(item.datePublished ? { datePublished: item.datePublished } : {}),
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: item.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
+      reviewBody: item.text,
+      itemReviewed: { '@id': BUSINESS_ID },
+      inLanguage: locale,
+    }))
+
+  const aggregate =
+    summary.total > 0
+      ? {
+          '@type': 'AggregateRating',
+          ratingValue: Number(summary.average.toFixed(1)),
+          reviewCount: summary.total,
+          bestRating: 5,
+          worstRating: 1,
+        }
+      : undefined
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HealthAndBeautyBusiness',
+    '@id': BUSINESS_ID,
+    name: SITE_NAME,
+    url,
+    inLanguage: locale,
+    ...(aggregate ? { aggregateRating: aggregate } : {}),
+    ...(reviewNodes.length ? { review: reviewNodes } : {}),
   }
 }

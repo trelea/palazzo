@@ -1,0 +1,17 @@
+name: Sync Reviews
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+      timezone: 'Europe/Chisinau'
+  # Remove workflow_dispatch to make it strictly cron-only.
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger reviews sync endpoint
+        run: |
+          curl -fsS -X POST "${{ secrets.NEXT_PUBLIC_SITE_URL }}/api/reviews/sync" \
+            -H "Authorization: Bearer ${{ secrets.REVIEWS_SYNC_TOKEN }}"

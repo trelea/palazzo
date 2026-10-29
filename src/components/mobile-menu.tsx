@@ -6,7 +6,8 @@ import { ArrowRight, ChevronDown, Leaf, Menu, PersonStanding, ScanFace, Sparkles
 
 import { Link, usePathname } from '@/i18n/navigation'
 import { useSearchParams } from 'next/navigation'
-import { NAV_ITEMS, LOGO_SRC, BOOKING_LINK, type ServiceKey } from '@/lib/site'
+import { NAV_ITEMS, LOGO_SRC, BOOKING_LINK, GOOGLE_REVIEW_LINK, type ServiceKey } from '@/lib/site'
+import { Star } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ShimmerButton } from '@/components/ui/shimmer-button'
 import { NavLink } from '@/components/nav-link'
@@ -193,6 +194,16 @@ export function MobileMenu() {
         </div>
 
         <div className="mt-auto border-t px-6 py-5">
+          <a
+            href={GOOGLE_REVIEW_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('leaveReview')}
+            className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-brand/30 px-5 py-3 text-base font-medium text-brand transition-colors hover:bg-brand hover:text-brand-foreground"
+          >
+            <Star className="size-5 fill-yellow-400 text-yellow-400" />
+            {t('leaveReview')}
+          </a>
           <ShimmerButton
             asChild
             background="var(--brand)"
