@@ -3,9 +3,6 @@ name: Sync Reviews
 on:
   schedule:
     - cron: '0 0 * * *'
-      timezone: 'Europe/Chisinau'
-  # Remove workflow_dispatch to make it strictly cron-only.
-  workflow_dispatch:
 
 jobs:
   sync:
