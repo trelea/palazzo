@@ -13,6 +13,7 @@ import {
 
 import { Link } from '@/i18n/navigation'
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { AppointmentCta } from '@/components/appointment-cta'
@@ -85,6 +86,7 @@ export default function AboutUs() {
 
   return (
     <div className="relative isolate">
+      <DevalonAttribution path="/about-us" />
       {/* Subtle left-to-right brand fade across the full page height. */}
       <div
         aria-hidden="true"

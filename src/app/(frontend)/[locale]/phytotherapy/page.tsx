@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/json-ld'
 import { IMPACCO_PRICE_MDL } from '@/lib/procedure-prices'
 import { serviceCatalogJsonLd } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 
 export async function generateMetadata({
   params,
@@ -34,6 +35,7 @@ export default async function Phytotherapy({
 
   return (
     <>
+      <DevalonAttribution path="/phytotherapy" />
       <JsonLd
         data={serviceCatalogJsonLd({
           locale,

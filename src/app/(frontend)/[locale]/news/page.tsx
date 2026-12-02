@@ -13,6 +13,7 @@ import { GridBackdrop } from '@/components/grid-backdrop'
 import { lexicalExcerpt } from '@/lib/lexical'
 import { newsDesc, newsTitle, type AppLocale } from '@/lib/news'
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 import type { Media, News } from '@/payload-types'
 
 /** First image of a news doc, when present and populated (depth >= 1). */
@@ -51,6 +52,7 @@ export default async function NewsPage() {
 
   return (
     <div className="relative isolate">
+      <DevalonAttribution path="/news" />
       {/* Subtle left-to-right brand fade across the full page height. */}
       <div
         aria-hidden="true"

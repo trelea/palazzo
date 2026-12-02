@@ -8,19 +8,10 @@ import { lexicalExcerpt } from '@/lib/lexical'
 import { newsDesc, newsTitle, type AppLocale } from '@/lib/news'
 import { productLongDesc, productName, productShortDesc, productTypeLabel } from '@/lib/products'
 import { OG_IMAGE, SITE_NAME, SITE_URL, localePath } from '@/lib/seo'
-import { AGENCY, CONTACT, LOGO_SRC, OPENING_HOURS, GOOGLE_REVIEW_LINK, GOOGLE_BUSINESS_PROFILE } from '@/lib/site'
-import type { News, Product, Review } from '@/payload-types'
+import { CONTACT, LOGO_SRC, OPENING_HOURS, GOOGLE_REVIEW_LINK, GOOGLE_BUSINESS_PROFILE } from '@/lib/site'
+import type { News, Product } from '@/payload-types'
 
 export const BUSINESS_ID = `${SITE_URL}/#business`
-
-/**
- * Shared entity ids for the Devalon attribution. `agencyJsonLd` and
- * `websiteJsonLd` both use them, so the two blocks' entities link by
- * `@id` instead of duplicating.
- */
-const AGENCY_ORG_ID = `${AGENCY.url}#organization`
-const AGENCY_PERSON_ID = `${AGENCY.url}#person`
-const WEBSITE_ID = `${SITE_URL}#website`
 
 /** True for real profile URLs, false for the bare-domain placeholders in `CONTACT.social`. */
 function isRealSocialUrl(url: string): boolean {
@@ -81,7 +72,6 @@ export function newsArticleJsonLd(doc: News, locale: AppLocale, coverUrl?: strin
     mainEntityOfPage: url,
     // Payload media URLs are host-relative (`/api/media/file/…`) — make absolute.
     ...(coverUrl ? { image: [coverUrl.startsWith('http') ? coverUrl : `${SITE_URL}${coverUrl}`] } : {}),
-    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
     publisher: { '@id': BUSINESS_ID },
   }
 }
@@ -215,91 +205,6 @@ export function serviceCatalogJsonLd({
 }
 
 /**
- * Creator/developer attribution — the Devalon agency and its founder, plus a
- * WebSite block crediting them. Emitted once in the locale layout so every
- * page carries the attribution.
- */
-export function agencyJsonLd(locale: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': AGENCY_ORG_ID,
-        name: AGENCY.name,
-        url: AGENCY.url,
-        description: AGENCY.description,
-        email: AGENCY.email,
-        telephone: AGENCY.phone,
-        sameAs: [AGENCY.person.linkedin],
-        founder: { '@id': AGENCY_PERSON_ID },
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            contactType: 'customer support',
-            email: AGENCY.email,
-            telephone: AGENCY.phone,
-            availableLanguage: ['ro', 'en', 'ru'],
-          },
-        ],
-      },
-      {
-        '@type': 'Person',
-        '@id': AGENCY_PERSON_ID,
-        name: AGENCY.person.name,
-        jobTitle: AGENCY.person.role,
-        url: AGENCY.person.linkedin,
-        sameAs: [AGENCY.person.linkedin],
-        email: AGENCY.person.email,
-        telephone: AGENCY.person.phone,
-        worksFor: { '@id': AGENCY_ORG_ID },
-      },
-      {
-        '@type': 'WebSite',
-        '@id': WEBSITE_ID,
-        name: SITE_NAME,
-        url: SITE_URL,
-        inLanguage: locale,
-        publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-        creator: { '@id': AGENCY_ORG_ID },
-        author: { '@id': AGENCY_PERSON_ID },
-      },
-    ],
-  }
-}
-
-/**
- * WebSite block crediting the agency that built the site. Emitted as a
- * standalone block (separate from `agencyJsonLd`'s `@graph`) but with
- * the same `@id`s, so a JSON-LD processor merges the entities rather
- * than duplicating them.
- */
-export function websiteJsonLd(locale: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': WEBSITE_ID,
-    name: SITE_NAME,
-    url: SITE_URL,
-    inLanguage: locale,
-    creator: {
-      '@type': 'Organization',
-      '@id': AGENCY_ORG_ID,
-      name: AGENCY.name,
-      url: AGENCY.url,
-      email: AGENCY.email,
-      founder: {
-        '@type': 'Person',
-        '@id': AGENCY_PERSON_ID,
-        name: AGENCY.person.name,
-        jobTitle: AGENCY.person.role,
-        sameAs: [AGENCY.person.linkedin],
-      },
-    },
-  }
-}
-
-/**
  * AggregateRating + individual Review blocks for the homepage reviews section.
  * `items` are pre-extracted (name, rating 0-5, localized text, datePublished).
  * Emits a `HealthAndBeautyBusiness` block reusing `BUSINESS_ID` so a JSON-LD
@@ -342,7 +247,6 @@ export function reviewsJsonLd(
   return {
     '@context': 'https://schema.org',
     '@type': 'HealthAndBeautyBusiness',
-    '@id': BUSINESS_ID,
     name: SITE_NAME,
     url,
     inLanguage: locale,

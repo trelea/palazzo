@@ -110,30 +110,6 @@ export const CONTACT = {
 } as const
 
 /**
- * The software agency that designed and built this website, plus its founder —
- * surfaced in structured data, page metadata and the footer credit so the
- * project is attributed to its developers.
- */
-export const AGENCY = {
-  name: 'Devalon',
-  url: 'https://www.devalon.dev/',
-  description: 'Software development agency — web design and development.',
-  email: 'contact@devalon.dev',
-  emailHref: 'mailto:contact@devalon.dev',
-  phone: '+373 67 500 054',
-  phoneHref: 'tel:+37367500054',
-  person: {
-    name: 'Trelea Marius',
-    role: 'CEO & Lead Developer',
-    linkedin: 'https://md.linkedin.com/in/trelea-marius',
-    email: 'treleamarius76@gmail.com',
-    emailHref: 'mailto:treleamarius76@gmail.com',
-    phone: '+373 67 500 054',
-    phoneHref: 'tel:+37367500054',
-  },
-} as const
-
-/**
  * Weekday working hours (Mon–Fri, closed weekends) with a lunch break —
  * mirrored in the Cal.com availability schedule. Rendered in the footer and
  * contacts page and emitted as `openingHoursSpecification` in the

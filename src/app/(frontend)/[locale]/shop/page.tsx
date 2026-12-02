@@ -13,6 +13,7 @@ import { productName, productShortDesc, productTypeLabel, type AppLocale } from 
 import { productListJsonLd } from '@/lib/schema'
 import { JsonLd } from '@/components/json-ld'
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 import type { Media, Product } from '@/payload-types'
 
 /** First image of a product doc, when present and populated (depth >= 1). */
@@ -94,6 +95,7 @@ export default async function ShopPage({
 
   return (
     <div className="relative isolate">
+      <DevalonAttribution path="/shop" />
       <JsonLd
         data={productListJsonLd(
           docs.map((doc) => ({

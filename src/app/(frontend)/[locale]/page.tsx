@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -913,6 +914,7 @@ function SocialCta() {
 export default function Home() {
   return (
     <>
+      <DevalonAttribution path="/" />
       <Hero />
       <Intro />
       <Services />

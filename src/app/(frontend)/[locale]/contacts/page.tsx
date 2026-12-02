@@ -5,6 +5,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, Share2 } from 'lucide-react'
 
 import { CONTACT, OPENING_HOURS_LABEL } from '@/lib/site'
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 import { Card } from '@/components/ui/card'
 import { AppointmentCta } from '@/components/appointment-cta'
 import { GridBackdrop } from '@/components/grid-backdrop'
@@ -43,6 +44,7 @@ export default function Contacts() {
 
   return (
     <div className="relative isolate">
+      <DevalonAttribution path="/contacts" />
       {/* Subtle left-to-right brand fade across the full page height. */}
       <div
         aria-hidden="true"

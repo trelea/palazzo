@@ -42,6 +42,7 @@ import { productJsonLd, breadcrumbJsonLd } from '@/lib/schema'
 import { formatPriceMDL } from '@/lib/procedure-prices'
 import { JsonLd } from '@/components/json-ld'
 import { pageMetadata, truncate } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 import type { Media, Product } from '@/payload-types'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
@@ -119,6 +120,7 @@ export default async function ProductDetail({ params }: Props) {
 
   return (
     <div className="relative isolate">
+      <DevalonAttribution path={`/shop/${slug}`} />
       <JsonLd
         data={productJsonLd(doc, locale, images.map((img) => img.url).filter(Boolean) as string[])}
       />

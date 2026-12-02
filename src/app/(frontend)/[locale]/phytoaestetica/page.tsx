@@ -10,6 +10,7 @@ import {
 } from '@/lib/procedure-prices'
 import { serviceCatalogJsonLd } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 
 export async function generateMetadata({
   params,
@@ -61,6 +62,7 @@ export default async function Phytoaestetica({
 
   return (
     <>
+      <DevalonAttribution path="/phytoaestetica" />
       <JsonLd
         data={serviceCatalogJsonLd({
           locale,

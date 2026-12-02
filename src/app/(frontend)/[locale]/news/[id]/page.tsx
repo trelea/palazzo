@@ -25,6 +25,7 @@ import { newsDesc, newsTitle, type AppLocale } from '@/lib/news'
 import { newsArticleJsonLd, breadcrumbJsonLd } from '@/lib/schema'
 import { JsonLd } from '@/components/json-ld'
 import { pageMetadata } from '@/lib/seo'
+import { DevalonAttribution } from '@/components/devalon-attribution'
 import type { Media, News } from '@/payload-types'
 
 type Props = { params: Promise<{ locale: string; id: string }> }
@@ -102,6 +103,7 @@ export default async function NewsDetail({ params }: Props) {
 
   return (
     <div className="relative isolate">
+      <DevalonAttribution path={`/news/${id}`} />
       <JsonLd data={newsArticleJsonLd(doc, locale, hero?.url ?? undefined)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
