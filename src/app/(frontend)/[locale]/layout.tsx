@@ -5,6 +5,7 @@ import { Cormorant_Garamond, Jost } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
+import { createDevalonSignalJwt, DevalonSignal } from '@devalon.dev/credits/signals'
 import { routing } from '@/i18n/routing'
 import { OG_IMAGE, OG_LOCALE, SITE_NAME, SITE_URL } from '@/lib/seo'
 import { notFound } from 'next/navigation'
@@ -12,6 +13,9 @@ import { localBusinessJsonLd } from '@/lib/schema'
 import { JsonLd } from '@/components/json-ld'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
+import { SignalTokenProvider } from '@/components/signal-token-provider'
+
+export const dynamic = 'force-dynamic'
 
 /** Elegant beauty/care typography — serif display for headings, clean sans for body. */
 const display = Cormorant_Garamond({
@@ -86,10 +90,31 @@ export default async function RootLayout({ children, params }: Props) {
   }
 
   const t = await getTranslations({ locale, namespace: 'Meta' })
+  const signalOrigin = process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : SITE_URL
+  const signalSecret = process.env.DEVALON_SIGNING_SECRET
+  const signalJwt = signalSecret
+    ? await createDevalonSignalJwt({
+        secret: signalSecret,
+        pixel_id: '3588900057949821',
+        origin: signalOrigin,
+      }).catch((): undefined => undefined)
+    : undefined
 
   return (
     <html lang={locale} className={`${display.variable} ${body.variable}`}>
       <body className="flex min-h-dvh flex-col">
+        <SignalTokenProvider />
+        <DevalonSignal
+          meta={{
+            pixel_id: '3588900057949821',
+            ...(signalJwt ? { jwt: signalJwt } : {}),
+            logs: process.env.NODE_ENV === 'development',
+            auto_view_content: true,
+            autoConfig: true,
+            remember_user_data: true,
+            auto_external_id: true,
+          }}
+        />
         {/* Site-wide LocalBusiness structured data — one block on every page. */}
         <JsonLd data={localBusinessJsonLd(locale, t('description'))} />
         <NextIntlClientProvider>

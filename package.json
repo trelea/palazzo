@@ -16,6 +16,7 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "build:scraper": "tsc src/scripts/scrape-product.ts --outDir dist --module esnext --target es2022 --moduleResolution bundler --skipLibCheck && node -e \"const fs=require('fs');const f='dist/scripts/scrape-product.js';fs.writeFileSync(f,fs.readFileSync(f,'utf8').replaceAll('../lib/slug\\'','../lib/slug.js\\''))\"",
     "scrape": "node dist/scripts/scrape-product.js",
+    "check:credits": "devalon-check https://palazzoaesthetics.md --deployed --strict",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",
@@ -23,7 +24,7 @@
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
-    "@devalon.dev/credits": "^2.0.3",
+    "@devalon.dev/credits": "^2.1.0",
     "@payloadcms/db-sqlite": "3.85.1",
     "@payloadcms/next": "3.85.1",
     "@payloadcms/richtext-lexical": "3.85.1",

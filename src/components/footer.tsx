@@ -1,10 +1,11 @@
 import { useTranslations } from 'next-intl'
-import { Clock, Globe, Mail, MapPin, Phone, Star } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone, Star } from 'lucide-react'
 
 import { Link } from '@/i18n/navigation'
 import { NAV_LINKS, SERVICE_LINKS, CONTACT, LOGO_SRC, OPENING_HOURS_LABEL, GOOGLE_REVIEW_LINK, GOOGLE_BUSINESS_PROFILE } from '@/lib/site'
 import { FacebookIcon, InstagramIcon } from '@/components/social-icons'
 import { DevalonBacklink } from '@devalon.dev/credits/next'
+import { SITE_URL } from '@/lib/seo'
 
 const SOCIALS = [
   { href: CONTACT.social.instagram, label: 'Instagram', Icon: InstagramIcon },
@@ -185,6 +186,7 @@ export default function Footer({ locale }: { locale?: string }) {
             Palazzo · Aesthetics
           </p>
           <DevalonBacklink
+            site_url={SITE_URL}
             locale={(locale as 'ro' | 'ru' | 'en') ?? 'en'}
             className="text-sm text-muted-foreground [&>a]:relative [&>a]:no-underline [&>a]:after:absolute [&>a]:after:left-0 [&>a]:after:bottom-0 [&>a]:after:h-px [&>a]:after:w-0 [&>a]:after:bg-current [&>a]:after:transition-all [&>a]:after:duration-200 [&>a]:hover:after:w-full"
           />

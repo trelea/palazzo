@@ -8,5 +8,6 @@ export function GET() {
     site_name: 'Palazzo Aesthetics',
     description: 'Clinică de fitoestetică și fitoterapie în Chișinău — îngrijire pentru corp și minte.',
     services: ['web_development', 'technical_seo', 'structured_data'],
+    contributions: ['developing', 'maintaining'],
   })
 }
