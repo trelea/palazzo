@@ -98,7 +98,7 @@ export function ServicePage({
                     shimmerDuration="3s"
                     className="min-w-0 flex-1 gap-2 px-4 py-3 text-sm font-medium sm:min-w-[210px] sm:flex-none sm:gap-3 sm:px-10 sm:text-base"
                   >
-                    <Link href="/phytoaestetica?service=face" scroll={false}>
+                    <Link href="/phytoaestetica?service=face" scroll={false} data-track="service" data-track-area="face" data-track-placement="service_hero" data-track-destination="/phytoaestetica?service=face" data-track-action="cta_face">
                       <ScanFace className="size-4 sm:size-5" />
                       {tn('face')}
                     </Link>
@@ -106,6 +106,11 @@ export function ServicePage({
                   <Link
                     href="/phytoaestetica?service=body"
                     scroll={false}
+                    data-track="service"
+                    data-track-area="body"
+                    data-track-placement="service_hero"
+                    data-track-destination="/phytoaestetica?service=body"
+                    data-track-action="cta_body"
                     className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 border border-brand/30 bg-transparent px-4 py-3 text-sm font-medium whitespace-nowrap text-brand transition-colors hover:border-brand hover:bg-brand/5 sm:min-w-[210px] sm:flex-none sm:gap-3 sm:px-10 sm:text-base"
                   >
                     <PersonStanding className="size-4 sm:size-5" />
@@ -266,7 +271,7 @@ export function ServicePage({
                     shimmerDuration="3s"
                     className="min-w-0 flex-1 gap-2 px-4 py-3 text-sm font-medium !text-brand sm:min-w-[210px] sm:flex-none sm:gap-3 sm:px-10 sm:text-base"
                   >
-                    <Link href="/phytoaestetica?service=face" scroll={false}>
+                    <Link href="/phytoaestetica?service=face" scroll={false} data-track="service" data-track-area="face" data-track-placement="service_hero" data-track-destination="/phytoaestetica?service=face" data-track-action="cta_face">
                       <ScanFace className="size-4 sm:size-5" />
                       {tn('face')}
                     </Link>
@@ -274,6 +279,11 @@ export function ServicePage({
                   <Link
                     href="/phytoaestetica?service=body"
                     scroll={false}
+                    data-track="service"
+                    data-track-area="body"
+                    data-track-placement="service_band"
+                    data-track-destination="/phytoaestetica?service=body"
+                    data-track-action="cta_body"
                     className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 border border-white/60 px-4 py-3 text-sm font-medium whitespace-nowrap text-white transition-colors hover:border-white hover:bg-white/10 sm:min-w-[210px] sm:flex-none sm:gap-3 sm:px-10 sm:text-base"
                   >
                     <PersonStanding className="size-4 sm:size-5" />
@@ -290,7 +300,15 @@ export function ServicePage({
                   shimmerDuration="3s"
                   className="shrink-0 px-8 py-4 text-sm font-medium !text-brand"
                 >
-                  <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={BOOKING_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track="booking"
+                    data-track-placement="service_band"
+                    data-track-service="impacco"
+                    data-track-label="impacco_cta"
+                  >
                     {t('cta.button')}
                     <ArrowRight className="size-4" />
                   </a>

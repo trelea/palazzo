@@ -199,6 +199,8 @@ export function MobileMenu() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t('leaveReview')}
+            data-track="review"
+            data-track-placement="nav_mobile"
             className="mb-3 flex w-full items-center justify-center gap-2 rounded-lg border border-brand/30 px-5 py-3 text-base font-medium text-brand transition-colors hover:bg-brand hover:text-brand-foreground"
           >
             <Star className="size-5 fill-yellow-400 text-yellow-400" />
@@ -211,7 +213,15 @@ export function MobileMenu() {
             borderRadius="10px"
             className="w-full px-5 py-3 text-base font-medium"
           >
-            <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+            <a
+              href={BOOKING_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="booking"
+              data-track-placement="nav_mobile"
+              data-track-service="general"
+              data-track-label="nav_book_mobile"
+            >
               {t('book')}
             </a>
           </ShimmerButton>

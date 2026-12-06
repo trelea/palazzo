@@ -14,6 +14,8 @@ import {
   DialogDescription,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { trackLeadSubmitFailed, trackLeadSubmitted } from '@/lib/tracking'
+import type { TrackingPlacement } from '@/lib/tracking'
 
 /** Minimalist underline input — a thin bottom rule in brand green that darkens on focus. */
 const FIELD_INPUT =
@@ -43,7 +45,13 @@ type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
  *
  * `idPrefix` keeps label/input ids unique when several instances share a page.
  */
-export function ContactForm({ idPrefix = 'cta' }: { idPrefix?: string }) {
+export function ContactForm({
+  idPrefix = 'cta',
+  placement = 'appointment_cta',
+}: {
+  idPrefix?: string
+  placement?: TrackingPlacement
+}) {
   const t = useTranslations('Cta')
   const locale = useLocale()
 
@@ -70,10 +78,24 @@ export function ContactForm({ idPrefix = 'cta' }: { idPrefix?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
-      if (!res.ok) throw new Error('Request failed')
+      if (!res.ok) {
+        trackLeadSubmitFailed({ formId: idPrefix, placement, reason: 'http' })
+        setStatus('error')
+        return
+      }
+      trackLeadSubmitted({
+        formId: idPrefix,
+        placement,
+        locale,
+        email: payload.email,
+        phone: payload.phone,
+        firstName: payload.name,
+        lastName: payload.surname,
+      })
       form.reset()
       setStatus('success')
     } catch {
+      trackLeadSubmitFailed({ formId: idPrefix, placement, reason: 'network' })
       setStatus('error')
     }
   }

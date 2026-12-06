@@ -14,6 +14,8 @@ import { JsonLd } from '@/components/json-ld'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import { SignalTokenProvider } from '@/components/signal-token-provider'
+import { TrackingBinder } from '@/components/tracking-binder'
+import { TRACKING, TRACKING_LOGS, signalOrigin } from '@/lib/tracking/config'
 
 export const dynamic = 'force-dynamic'
 
@@ -90,13 +92,12 @@ export default async function RootLayout({ children, params }: Props) {
   }
 
   const t = await getTranslations({ locale, namespace: 'Meta' })
-  const signalOrigin = process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : SITE_URL
   const signalSecret = process.env.DEVALON_SIGNING_SECRET
   const signalJwt = signalSecret
     ? await createDevalonSignalJwt({
         secret: signalSecret,
-        pixel_id: '3588900057949821',
-        origin: signalOrigin,
+        pixel_id: TRACKING.metaPixelId,
+        origin: signalOrigin(),
       }).catch((): undefined => undefined)
     : undefined
 
@@ -106,13 +107,17 @@ export default async function RootLayout({ children, params }: Props) {
         <SignalTokenProvider />
         <DevalonSignal
           meta={{
-            pixel_id: '3588900057949821',
+            pixel_id: TRACKING.metaPixelId,
             ...(signalJwt ? { jwt: signalJwt } : {}),
-            logs: process.env.NODE_ENV === 'development',
+            logs: TRACKING_LOGS,
             auto_view_content: true,
             autoConfig: true,
             remember_user_data: true,
             auto_external_id: true,
+          }}
+          google={{
+            gtm_id: TRACKING.gtmId,
+            logs: TRACKING_LOGS,
           }}
         />
         {/* Site-wide LocalBusiness structured data — one block on every page. */}
@@ -121,6 +126,7 @@ export default async function RootLayout({ children, params }: Props) {
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer locale={locale} />
+          <TrackingBinder />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -9,6 +9,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { Card } from '@/components/ui/card'
 import { FocusCards, type FocusCardItem } from '@/components/ui/focus-cards'
 import { cn } from '@/lib/utils'
+import { trackProductListViewed, trackShopFilterChanged } from '@/lib/tracking'
 
 export type ShopFilterOption = 'all' | 'face' | 'body'
 export type FilterableCard = FocusCardItem & { typeKey: string }
@@ -74,7 +75,10 @@ export function ShopFilter({
 
   const select = useCallback(
     (option: ShopFilterOption) => {
-      setFilter(option)
+      setFilter((prev) => {
+        if (prev !== option) trackShopFilterChanged({ filter: option })
+        return option
+      })
       const params = new URLSearchParams(window.location.search)
       if (option === 'all') params.delete('filter')
       else params.set('filter', option)
@@ -108,6 +112,10 @@ export function ShopFilter({
   }
 
   const filtered = filter === 'all' ? cards : cards.filter((card) => card.typeKey === filter)
+
+  useEffect(() => {
+    trackProductListViewed({ filter, count: filtered.length })
+  }, [filter, filtered.length])
 
   return (
     <>

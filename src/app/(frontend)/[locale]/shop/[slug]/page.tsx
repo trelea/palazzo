@@ -14,6 +14,7 @@ import { Reveal } from '@/components/reveal'
 import { AnimatedGridPattern } from '@/components/ui/animated-grid-pattern'
 import { ProductImageZoom } from '@/components/product-image-zoom'
 import { BrandImage } from '@/components/brand-image'
+import { TrackProductView } from '@/components/track-product-view'
 import {
   Carousel,
   CarouselContent,
@@ -121,6 +122,13 @@ export default async function ProductDetail({ params }: Props) {
   return (
     <div className="relative isolate">
       <DevalonAttribution path={`/shop/${slug}`} />
+      <TrackProductView
+        id={doc.id}
+        slug={slug}
+        name={name}
+        type={typeLabel}
+        priceMdl={doc.product_price ?? 0}
+      />
       <JsonLd
         data={productJsonLd(doc, locale, images.map((img) => img.url).filter(Boolean) as string[])}
       />

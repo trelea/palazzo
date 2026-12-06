@@ -81,6 +81,9 @@ export default function Contacts() {
                   <p className="text-xs tracking-wide text-muted-foreground">{t('emailLabel')}</p>
                   <a
                     href={CONTACT.emailHref}
+                    data-track="contact"
+                    data-track-channel="email"
+                    data-track-placement="contacts"
                     className="text-base text-foreground transition-colors hover:text-brand"
                   >
                     {CONTACT.email}
@@ -100,6 +103,9 @@ export default function Contacts() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('directions')}
+                  data-track="contact"
+                  data-track-channel="map"
+                  data-track-placement="contacts"
                   className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand transition-colors hover:text-brand-muted"
                 >
                   {t('directions')}
@@ -141,6 +147,9 @@ export default function Contacts() {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-track="social"
+                        data-track-platform={label.toLowerCase()}
+                        data-track-placement="contacts"
                         className="inline-flex items-center gap-2 text-base text-foreground transition-colors hover:text-brand"
                       >
                         <Icon className="size-4" />

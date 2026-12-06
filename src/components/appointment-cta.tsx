@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { BorderBeam } from '@/components/ui/border-beam'
 import { SectionTitle } from '@/components/section-title'
 import { ContactForm } from '@/components/contact-form'
+import { trackBookingStarted, trackContactClicked } from '@/lib/tracking'
 
 /**
  * Shared appointment CTA — two separate panels: the LEFT panel invites the
@@ -38,6 +39,14 @@ export function AppointmentCta({ className }: { className?: string }) {
             href={BOOKING_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackBookingStarted({
+                placement: 'appointment_cta',
+                service: 'general',
+                href: BOOKING_LINK,
+                cta: 'appointment_cta_button',
+              })
+            }
             className="mt-8 inline-flex h-auto w-fit items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-medium text-brand transition-colors hover:bg-white/90"
           >
             {t('appointmentButton')}
@@ -48,6 +57,13 @@ export function AppointmentCta({ className }: { className?: string }) {
             {CONTACT.phone && (
               <a
                 href={CONTACT.phoneHref ?? undefined}
+                onClick={() =>
+                  trackContactClicked({
+                    channel: 'phone',
+                    placement: 'appointment_cta',
+                    href: CONTACT.phoneHref ?? '',
+                  })
+                }
                 className="flex items-center gap-3 text-sm text-brand-foreground/90 transition-colors hover:text-brand-foreground"
               >
                 <Phone className="size-4 shrink-0" />
@@ -56,6 +72,13 @@ export function AppointmentCta({ className }: { className?: string }) {
             )}
             <a
               href={CONTACT.emailHref}
+              onClick={() =>
+                trackContactClicked({
+                  channel: 'email',
+                  placement: 'appointment_cta',
+                  href: CONTACT.emailHref,
+                })
+              }
               className="flex items-center gap-3 text-sm text-brand-foreground/90 transition-colors hover:text-brand-foreground"
             >
               <Mail className="size-4 shrink-0" />
@@ -80,7 +103,7 @@ export function AppointmentCta({ className }: { className?: string }) {
 
         {/* ── RIGHT — contact us form (shared component) ── */}
         <div className="rounded-3xl border border-brand/15 bg-card p-8 shadow-sm sm:p-10 lg:p-12">
-          <ContactForm />
+          <ContactForm placement="appointment_cta" />
         </div>
       </div>
     </section>

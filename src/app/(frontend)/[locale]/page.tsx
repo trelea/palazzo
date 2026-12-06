@@ -258,11 +258,17 @@ function Hero() {
                 to its own label. */}
             <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-9 sm:gap-3">
               {HERO_CATEGORY_LINKS.map(({ labelKey, href, Icon, span, tone }) => {
+                const area = labelKey === 'linkFace' ? 'face' : labelKey === 'linkBody' ? 'body' : 'impacco'
                 const inner = (
                   <Link
                     href={href}
                     scroll={href.includes('service=') ? false : undefined}
                     className="flex items-center justify-center gap-2"
+                    data-track="service"
+                    data-track-area={area}
+                    data-track-placement="hero"
+                    data-track-destination={href}
+                    data-track-action="hero_cta"
                   >
                     <Icon className="size-3.5 shrink-0 sm:size-4" strokeWidth={1.75} />
                     {t(labelKey)}
@@ -537,7 +543,15 @@ function Services() {
                         variant="secondary"
                         className="h-auto rounded-none px-6 py-2.5 text-sm font-medium"
                       >
-                        <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+                        <a
+                          href={BOOKING_LINK}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-track="booking"
+                          data-track-placement="home_services"
+                          data-track-service={card.bookKey}
+                          data-track-label="home_service_book"
+                        >
                           {tn('book')}
                         </a>
                       </Button>
@@ -563,6 +577,11 @@ function Services() {
                         <Link
                           href={card.href}
                           scroll={card.href.includes('service=') ? false : undefined}
+                          data-track="service"
+                          data-track-area={card.labelKey === 'linkFace' ? 'face' : card.labelKey === 'linkBody' ? 'body' : 'impacco'}
+                          data-track-placement="home_services"
+                          data-track-destination={card.href}
+                          data-track-action="discover"
                         >
                           {t('services.discover')}
                           <ArrowRight className="size-4 transition-transform group-hover/button:translate-x-0.5" />
@@ -722,7 +741,14 @@ function Featured() {
               asChild
               className="mt-8 h-auto rounded-none bg-brand px-6 py-3 text-sm text-brand-foreground hover:bg-brand-muted"
             >
-              <Link href="/phytotherapy">
+              <Link
+                href="/phytotherapy"
+                data-track="service"
+                data-track-area="impacco"
+                data-track-placement="home_featured"
+                data-track-destination="/phytotherapy"
+                data-track-action="featured_cta"
+              >
                 {t('cta')}
                 <ArrowRight className="size-4" />
               </Link>
@@ -869,6 +895,9 @@ function SocialCta() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Palazzo Aesthetics on ${label}`}
+                        data-track="social"
+                        data-track-platform={key}
+                        data-track-placement="home_social_cta"
                       >
                         <Icon className="size-4" />
                         {label}
@@ -886,6 +915,9 @@ function SocialCta() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Palazzo Aesthetics on ${label}`}
+                        data-track="social"
+                        data-track-platform={key}
+                        data-track-placement="home_social_cta"
                       >
                         <Icon className="size-4" />
                         {label}

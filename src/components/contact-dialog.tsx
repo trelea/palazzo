@@ -25,7 +25,7 @@ export function ContactDialog({
             from `ContactForm` itself. */}
         <DialogTitle className="sr-only">{t('formHeading')}</DialogTitle>
         <div className="px-1 py-2">
-          <ContactForm idPrefix="contact-dialog" />
+          <ContactForm idPrefix="contact-dialog" placement="contact_dialog" />
         </div>
       </DialogContent>
     </Dialog>

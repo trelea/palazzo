@@ -79,6 +79,8 @@ export default function Navbar() {
               rel="noopener noreferrer"
               aria-label={t('leaveReview')}
               title={t('leaveReview')}
+              data-track="review"
+              data-track-placement="nav_desktop"
             >
               <Star className="size-4 fill-yellow-400 text-yellow-400" />
             </a>
@@ -91,7 +93,15 @@ export default function Navbar() {
             shimmerDuration="3s"
             className="px-5 py-2.5 text-sm font-medium"
           >
-            <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+            <a
+              href={BOOKING_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="booking"
+              data-track-placement="nav_desktop"
+              data-track-service="general"
+              data-track-label="nav_book"
+            >
               {t('book')}
             </a>
           </ShimmerButton>

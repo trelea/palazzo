@@ -52,6 +52,9 @@ export default function Footer({ locale }: { locale?: string }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
+                  data-track="social"
+                  data-track-platform={label.toLowerCase()}
+                  data-track-placement="footer"
                   className="inline-flex size-9 items-center justify-center rounded-none border border-border/70 text-foreground/70 transition-colors hover:border-brand hover:bg-brand hover:text-brand-foreground"
                 >
                   <Icon className="size-5" />
@@ -62,6 +65,8 @@ export default function Footer({ locale }: { locale?: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('googleProfile')}
+                data-track="review"
+                data-track-placement="footer"
                 className="inline-flex size-9 items-center justify-center rounded-none border border-border/70 text-foreground/70 transition-colors hover:border-brand hover:bg-brand hover:text-brand-foreground"
               >
                 <svg className="size-5" viewBox="0 0 24 24" aria-hidden="true">
@@ -76,6 +81,8 @@ export default function Footer({ locale }: { locale?: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('leaveReview')}
+                data-track="review"
+                data-track-placement="footer"
                 className="inline-flex size-9 items-center justify-center rounded-none border border-border/70 text-foreground/70 transition-colors hover:border-brand hover:bg-brand hover:text-brand-foreground"
               >
                 <Star className="size-5 fill-yellow-400 text-yellow-400" />
@@ -136,14 +143,26 @@ export default function Footer({ locale }: { locale?: string }) {
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               {CONTACT.phone && CONTACT.phoneHref && (
                 <li>
-                  <a href={CONTACT.phoneHref} className="group flex items-start gap-3 transition-colors hover:text-brand">
+                  <a
+                    href={CONTACT.phoneHref}
+                    data-track="contact"
+                    data-track-channel="phone"
+                    data-track-placement="footer"
+                    className="group flex items-start gap-3 transition-colors hover:text-brand"
+                  >
                     <Phone className="mt-0.5 size-4 shrink-0 text-brand" />
                     <span>{CONTACT.phone}</span>
                   </a>
                 </li>
               )}
               <li>
-                <a href={CONTACT.emailHref} className="group flex items-start gap-3 transition-colors hover:text-brand">
+                <a
+                  href={CONTACT.emailHref}
+                  data-track="contact"
+                  data-track-channel="email"
+                  data-track-placement="footer"
+                  className="group flex items-start gap-3 transition-colors hover:text-brand"
+                >
                   <Mail className="mt-0.5 size-4 shrink-0 text-brand" />
                   <span>{CONTACT.email}</span>
                 </a>
@@ -153,6 +172,9 @@ export default function Footer({ locale }: { locale?: string }) {
                   href={CONTACT.mapHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track="contact"
+                  data-track-channel="map"
+                  data-track-placement="footer"
                   className="group flex items-start gap-3 transition-colors hover:text-brand"
                 >
                   <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />

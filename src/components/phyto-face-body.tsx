@@ -47,6 +47,12 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import {
+  trackBookingStarted,
+  trackProcedureViewed,
+  trackProductsDiscovered,
+  trackServiceSelected,
+} from '@/lib/tracking'
 
 type Universe = 'face' | 'body'
 
@@ -109,16 +115,34 @@ function ProcedureAccordion({
   items,
   accordionId,
   icons,
+  area,
 }: {
   namespace: string
   items: readonly string[]
   accordionId: string
   icons?: Partial<Record<string, LucideIcon>>
+  area: 'face' | 'body'
 }) {
   const t = useTranslations(namespace)
   const locale = useLocale()
   return (
-    <Accordion type="single" collapsible className="mt-8 border-y border-brand/15">
+    <Accordion
+      type="single"
+      collapsible
+      className="mt-8 border-y border-brand/15"
+      onValueChange={(value) => {
+        if (!value) return
+        const key = value.replace(`${accordionId}-`, '')
+        const price = PROCEDURE_PRICES_MDL[key as keyof typeof PROCEDURE_PRICES_MDL]
+        if (price === undefined) return
+        trackProcedureViewed({
+          area,
+          procedureKey: key,
+          name: t(`procedures.${key}.name`),
+          priceMdl: price,
+        })
+      }}
+    >
       {items.map((key) => {
         const Icon = icons?.[key]
         const price = PROCEDURE_PRICES_MDL[key as keyof typeof PROCEDURE_PRICES_MDL]
@@ -157,7 +181,7 @@ function ProcedureAccordion({
  * Centered booking CTA closing the procedures list for a universe, so the
  * booking action is right where the reader finishes the last procedure.
  */
-function BookNowButton({ label }: { label: string }) {
+function BookNowButton({ label, area }: { label: string; area: 'face' | 'body' }) {
   return (
     <div className="mt-10 flex justify-center">
       <ShimmerButton
@@ -169,7 +193,19 @@ function BookNowButton({ label }: { label: string }) {
         shimmerDuration="3s"
         className="w-full gap-2 px-8 py-3 text-sm font-medium sm:w-auto sm:gap-3 sm:px-10 sm:text-base"
       >
-        <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+        <a
+          href={BOOKING_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackBookingStarted({
+              placement: 'service_products',
+              service: 'phytoaestetica',
+              href: BOOKING_LINK,
+              cta: `book_now_${area}`,
+            })
+          }
+        >
           <CalendarCheck className="size-4 sm:size-5" />
           {label}
         </a>
@@ -185,6 +221,7 @@ function BookNowButton({ label }: { label: string }) {
  */
 function DiscoverProducts({ universe }: { universe: Universe }) {
   const t = useTranslations(`ServicePages.phytoaestetica.${universe}`)
+  const filteredHref = `/shop?filter=${universe}`
   return (
     <div id="phyto-products" className="py-12">
       <div className="relative isolate overflow-hidden rounded-3xl border border-brand/15 bg-brand-subtle/30 px-6 py-12 text-center sm:px-12">
@@ -213,13 +250,29 @@ function DiscoverProducts({ universe }: { universe: Universe }) {
             shimmerDuration="3s"
             className="w-full gap-2 px-5 py-3 text-sm font-medium"
           >
-            <Link href={`/shop?filter=${universe}`}>
+            <Link
+              href={filteredHref}
+              onClick={() =>
+                trackProductsDiscovered({
+                  area: universe,
+                  placement: 'service_products',
+                  destination: filteredHref,
+                })
+              }
+            >
               <ShoppingBag className="size-4" />
               {t('productsCta.button')}
             </Link>
           </ShimmerButton>
           <Link
             href="/shop"
+            onClick={() =>
+              trackProductsDiscovered({
+                area: 'all',
+                placement: 'service_products',
+                destination: '/shop',
+              })
+            }
             className="inline-flex w-full items-center justify-center gap-2 border border-brand/30 bg-transparent px-5 py-3 text-sm font-medium whitespace-nowrap text-brand transition-colors hover:border-brand hover:bg-brand/5"
           >
             {t('productsCta.all')}
@@ -265,14 +318,32 @@ function FacePanel() {
               shimmerDuration="3s"
               className="min-w-0 flex-1 gap-2 px-4 py-3 text-sm font-medium sm:min-w-[210px] sm:flex-none sm:gap-2.5 sm:px-8 sm:text-base"
             >
-              <a href="#face-proceduri">
+              <a
+                href="#face-proceduri"
+                onClick={() =>
+                  trackServiceSelected({
+                    area: 'face',
+                    placement: 'service_hero',
+                    destination: '#face-proceduri',
+                    action: 'discover_procedures',
+                  })
+                }
+              >
                 <ArrowDown className="size-4 sm:size-5" />
                 {t('discoverProcedures')}
               </a>
             </ShimmerButton>
             <button
               type="button"
-              onClick={() => setContactOpen(true)}
+              onClick={() => {
+                trackServiceSelected({
+                  area: 'face',
+                  placement: 'service_hero',
+                  destination: '#contact-dialog',
+                  action: 'get_in_touch',
+                })
+                setContactOpen(true)
+              }}
               className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 border border-brand/30 bg-transparent px-4 py-3 text-sm font-medium whitespace-nowrap text-brand transition-colors hover:border-brand hover:bg-brand/5 sm:min-w-[210px] sm:flex-none sm:gap-2.5 sm:px-8 sm:text-base"
             >
               <Mail className="size-4 sm:size-5" />
@@ -323,8 +394,9 @@ function FacePanel() {
           items={FACE_PROCEDURES}
           accordionId="face"
           icons={FACE_ICONS}
+          area="face"
         />
-        <BookNowButton label={t('tryProcedure')} />
+        <BookNowButton label={t('tryProcedure')} area="face" />
       </div>
 
       {/* ── 4) Discover products ── */}
@@ -379,14 +451,32 @@ function BodyPanel() {
               shimmerDuration="3s"
               className="min-w-0 flex-1 gap-2 px-4 py-3 text-sm font-medium sm:min-w-[210px] sm:flex-none sm:gap-2.5 sm:px-8 sm:text-base"
             >
-              <a href="#body-proceduri">
+              <a
+                href="#body-proceduri"
+                onClick={() =>
+                  trackServiceSelected({
+                    area: 'body',
+                    placement: 'service_hero',
+                    destination: '#body-proceduri',
+                    action: 'discover_procedures',
+                  })
+                }
+              >
                 <ArrowDown className="size-4 sm:size-5" />
                 {t('discoverProcedures')}
               </a>
             </ShimmerButton>
             <button
               type="button"
-              onClick={() => setContactOpen(true)}
+              onClick={() => {
+                trackServiceSelected({
+                  area: 'body',
+                  placement: 'service_hero',
+                  destination: '#contact-dialog',
+                  action: 'get_in_touch',
+                })
+                setContactOpen(true)
+              }}
               className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 border border-brand/30 bg-transparent px-4 py-3 text-sm font-medium whitespace-nowrap text-brand transition-colors hover:border-brand hover:bg-brand/5 sm:min-w-[210px] sm:flex-none sm:gap-2.5 sm:px-8 sm:text-base"
             >
               <Mail className="size-4 sm:size-5" />
@@ -413,8 +503,9 @@ function BodyPanel() {
           items={BODY_PROCEDURES}
           accordionId="body"
           icons={BODY_ICONS}
+          area="body"
         />
-        <BookNowButton label={t('tryProcedure')} />
+        <BookNowButton label={t('tryProcedure')} area="body" />
       </div>
 
       {/* ── 3) Discover products ── */}
@@ -583,11 +674,19 @@ export function PhytoFaceBody({
       if (current === target || (current === null && target === 'face')) {
         event.preventDefault()
         goTo(target, { immediateScroll: true })
+      } else {
+        // Let the URL update, but record the intent.
+        trackServiceSelected({
+          area: target,
+          placement: 'service_hero',
+          destination: anchor.getAttribute('href') || `${pathname}?service=${target}`,
+          action: 'in_page_link',
+        })
       }
     }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
-  }, [goTo])
+  }, [goTo, pathname])
 
   const select = (index: number) => {
     const universe = UNIVERSES[index].key
@@ -595,6 +694,12 @@ export function PhytoFaceBody({
       goTo(universe, { immediateScroll: true })
       return
     }
+    trackServiceSelected({
+      area: universe,
+      placement: 'service_hero',
+      destination: `${pathname}?service=${universe}`,
+      action: 'tab_switch',
+    })
     // `goTo` runs now; the param-sync effect skips its own run for this
     // router-driven change via `pushedRef`.
     pushedRef.current = universe

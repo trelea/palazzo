@@ -346,6 +346,8 @@ export async function ReviewsSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t('leaveReview')}
+              data-track="review"
+              data-track-placement="reviews"
             >
               <Star className="size-4 fill-yellow-400 text-yellow-400" aria-hidden="true" />
               {t('leaveReviewCta')}
